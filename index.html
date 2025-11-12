@@ -1,0 +1,52 @@
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🪖 Tactical Zone Store</title>
+  <meta name="description" content="Tienda de artículos tácticos y militares: supervivencia, defensa y equipo profesional." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header>
+    <div class="logo">
+      <img src="https://i.pinimg.com/736x/d2/dc/8a/d2dc8a2cc1476f76450ed698316430c5.jpg" alt="Tactical Zone Logo" />
+      <h1>Tactical Zone Store</h1>
+    </div>
+    <p>Equipo táctico y militar de alto rendimiento</p>
+  </header>
+
+  <main>
+    <section id="productos" aria-live="polite"></section>
+
+    <section class="carrito" aria-label="Carrito de compras">
+      <h2>🛒 Carrito (<span id="cantidad-carrito">0</span>)</h2>
+      <ul id="lista-carrito"></ul>
+
+      <div class="totales">
+        <p>Subtotal: <strong id="subtotal-text">$0.00</strong></p>
+        <p>Impuestos (IVA 10%): <strong id="impuestos-text">$0.00</strong></p>
+        <p class="total">Total: <strong id="total-text">$0.00</strong></p>
+      </div>
+
+      <div class="acciones">
+        <button id="btn-vaciar" class="vaciar">🧹 Vaciar</button>
+        <button id="btn-finalizar" class="finalizar">✅ Finalizar</button>
+      </div>
+
+      <div class="pago">
+        <h3>💳 Pago con PayPal</h3>
+        <div id="paypal-button-container" style="display:none;"></div>
+        <p class="hint">⚠️ Modo sandbox (usa tus credenciales de prueba en producción).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Tactical Zone — Equipamiento táctico y militar</p>
+  </footer>
+
+  <script src="https://www.paypal.com/sdk/js?client-id=sb&currency=USD&components=buttons"></script>
+  <script src="script.js"></script>
+</body>
+</html>

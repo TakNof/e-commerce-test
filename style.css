@@ -1,0 +1,262 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Roboto:wght@300;400;500&display=swap');
+
+:root {
+  /* Colores base */
+  --bg: #0d0d0b;
+  --panel: #171814;
+  --card: #1e1f1a;
+  --text: #e3e3dc;
+  --accent: #6b8e23; /* Verde oliva */
+  --accent-light: #8fa96b;
+  --warn: #a94442;
+  --info: #3c5e3a;
+  --border: #2a2b26;
+
+  /* Tipografía */
+  --font-title: 'Oswald', sans-serif;
+  --font-body: 'Roboto', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ===== Header ===== */
+header {
+  background: var(--panel);
+  border-bottom: 2px solid var(--accent);
+  padding: 30px 20px;
+  text-align: center;
+}
+
+header .logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+header img {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #333;
+}
+
+h1 {
+  font-family: var(--font-title);
+  color: var(--accent);
+  font-size: 2.2em;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+header p {
+  color: #aaa;
+  font-size: 1.05em;
+}
+
+/* ===== Productos ===== */
+#productos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 24px;
+  padding: 30px 10px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.producto {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.producto:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  border-color: var(--accent-light);
+}
+
+.producto img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  background-color: #111;
+}
+
+.producto h3 {
+  font-family: var(--font-title);
+  color: var(--accent);
+  font-size: 1.1em;
+  margin-bottom: 6px;
+}
+
+.producto p {
+  color: #c7c7b8;
+  font-size: 0.95em;
+  margin-bottom: 10px;
+}
+
+.producto button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: background 0.25s ease;
+}
+
+.producto button:hover {
+  background: var(--accent-light);
+}
+
+/* ===== Carrito ===== */
+.carrito {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 25px 20px;
+  max-width: 600px;
+  margin: 40px auto;
+}
+
+.carrito h2 {
+  font-family: var(--font-title);
+  color: var(--accent);
+  text-transform: uppercase;
+  font-size: 1.4em;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+ul#lista-carrito {
+  list-style: none;
+  margin-bottom: 15px;
+}
+
+ul#lista-carrito li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding: 8px 0;
+}
+
+ul#lista-carrito li span {
+  flex: 1;
+  font-size: 0.95em;
+}
+
+.qty button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 8px;
+  margin-left: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.qty button:hover {
+  background: var(--accent-light);
+}
+
+.totales {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin-top: 10px;
+}
+
+.totales p {
+  margin: 6px 0;
+  font-size: 0.95em;
+}
+
+.total {
+  font-size: 1.1em;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* ===== Botones ===== */
+.acciones {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+button.vaciar {
+  background: var(--warn);
+}
+
+button.finalizar {
+  background: var(--info);
+}
+
+button.vaciar, button.finalizar {
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+/* ===== Pago ===== */
+.pago {
+  margin-top: 20px;
+}
+
+.pago h3 {
+  font-family: var(--font-title);
+  color: var(--accent);
+  text-transform: uppercase;
+  font-size: 1em;
+  margin-bottom: 10px;
+}
+
+.hint {
+  color: #888;
+  font-size: 0.85em;
+  margin-top: 8px;
+}
+
+/* ===== Footer ===== */
+footer {
+  text-align: center;
+  color: #777;
+  font-size: 0.85em;
+  border-top: 1px solid var(--border);
+  padding: 15px;
+  margin-top: 50px;
+}
